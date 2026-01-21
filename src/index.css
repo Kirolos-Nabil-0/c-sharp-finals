@@ -1,0 +1,1042 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* ========================================
+   MIDNIGHT DEVELOPER THEME
+   A sophisticated dark theme for developers
+   ======================================== */
+
+:root {
+    /* Core Dark Palette */
+    --bg-primary: #0a0f1a;
+    --bg-secondary: #111827;
+    --bg-tertiary: #1e293b;
+    --bg-card: #0f172a;
+    --bg-card-hover: #1a2744;
+
+    /* Accent Colors - Electric Cyan */
+    --accent-primary: #06b6d4;
+    --accent-secondary: #0891b2;
+    --accent-glow: rgba(6, 182, 212, 0.4);
+    --accent-subtle: rgba(6, 182, 212, 0.1);
+
+    /* Success - Emerald */
+    --success: #10b981;
+    --success-glow: rgba(16, 185, 129, 0.4);
+    --success-bg: rgba(16, 185, 129, 0.15);
+
+    /* Warning - Amber Gold */
+    --warning: #f59e0b;
+    --warning-glow: rgba(245, 158, 11, 0.4);
+    --warning-bg: rgba(245, 158, 11, 0.15);
+
+    /* Error - Rose */
+    --error: #f43f5e;
+    --error-glow: rgba(244, 63, 94, 0.4);
+    --error-bg: rgba(244, 63, 94, 0.15);
+
+    /* Text Colors */
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+
+    /* Borders & Dividers */
+    --border: rgba(148, 163, 184, 0.1);
+    --border-accent: rgba(6, 182, 212, 0.3);
+
+    /* Gradients */
+    --gradient-sidebar: linear-gradient(180deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+    --gradient-accent: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
+    --gradient-success: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+    --gradient-warning: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+    --gradient-card: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.5));
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+/* Noise texture overlay for depth */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.015;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* ========================================
+   CODE BLOCKS - Developer Native
+   ======================================== */
+.code-block {
+    background: linear-gradient(145deg, #0f172a, #1e293b);
+    color: #e2e8f0;
+    padding: 1.75rem;
+    border-radius: 16px;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 0.875rem;
+    line-height: 1.8;
+    border: 1px solid var(--border);
+    box-shadow:
+        0 0 0 1px rgba(6, 182, 212, 0.1),
+        0 20px 40px -12px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    position: relative;
+}
+
+.code-block::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-accent);
+    border-radius: 16px 16px 0 0;
+}
+
+/* Syntax Highlighting - VSCode Dark+ inspired */
+.keyword { color: #c792ea; font-weight: 600; }
+.string { color: #c3e88d; }
+.comment { color: #546e7a; font-style: italic; }
+.type { color: #82aaff; }
+.function { color: #82aaff; }
+.number { color: #f78c6c; }
+.operator { color: #89ddff; }
+
+/* ========================================
+   EXAM TIP CARDS
+   ======================================== */
+.exam-tip {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(249, 115, 22, 0.1));
+    color: var(--text-primary);
+    padding: 1.75rem;
+    border-radius: 16px;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    box-shadow:
+        0 0 30px -10px rgba(245, 158, 11, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.exam-tip::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--gradient-warning);
+}
+
+/* ========================================
+   PROGRESS BAR
+   ======================================== */
+.progress-bar {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--gradient-success);
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 20px var(--success-glow);
+    position: relative;
+}
+
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* ========================================
+   FLASHCARDS - 3D Flip Effect
+   ======================================== */
+.flashcard {
+    perspective: 1000px;
+    cursor: pointer;
+    height: 220px;
+}
+
+.flashcard-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.flashcard.flipped .flashcard-inner {
+    transform: rotateY(180deg);
+}
+
+.flashcard-front, .flashcard-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    padding: 2rem;
+}
+
+.flashcard-front {
+    background: var(--gradient-card);
+    border: 1px solid var(--border);
+    box-shadow:
+        0 20px 40px -12px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.flashcard-front:hover {
+    border-color: var(--border-accent);
+    box-shadow:
+        0 0 30px -10px var(--accent-glow),
+        0 20px 40px -12px rgba(0, 0, 0, 0.4);
+}
+
+.flashcard-back {
+    background: var(--gradient-success);
+    color: white;
+    transform: rotateY(180deg);
+    box-shadow: 0 20px 40px -12px var(--success-glow);
+}
+
+/* ========================================
+   QUIZ OPTIONS
+   ======================================== */
+.quiz-option {
+    padding: 1.25rem 1.5rem;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: var(--bg-card);
+    color: var(--text-primary);
+}
+
+.quiz-option:hover {
+    border-color: var(--accent-primary);
+    background: var(--accent-subtle);
+    transform: translateX(8px);
+    box-shadow: 0 0 30px -10px var(--accent-glow);
+}
+
+.quiz-option.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+    animation: correctPulse 0.6s ease;
+}
+
+.quiz-option.incorrect {
+    border-color: var(--error);
+    background: var(--error-bg);
+    animation: shake 0.5s ease;
+}
+
+@keyframes correctPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+}
+
+/* ========================================
+   SIDEBAR NAVIGATION
+   ======================================== */
+.sidebar-link {
+    padding: 0.875rem 1rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid transparent;
+}
+
+.sidebar-link:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+    transform: translateX(4px);
+}
+
+.sidebar-link.active {
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(139, 92, 246, 0.1));
+    color: var(--accent-primary);
+    border-color: var(--border-accent);
+    box-shadow:
+        0 0 20px -8px var(--accent-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* ========================================
+   BADGES
+   ======================================== */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.875rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.badge-exam {
+    background: var(--warning-bg);
+    color: var(--warning);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.badge-completed {
+    background: var(--success-bg);
+    color: var(--success);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+/* ========================================
+   CONCEPT CARDS
+   ======================================== */
+.concept-card {
+    background: var(--gradient-card);
+    padding: 1.5rem;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.concept-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--gradient-accent);
+}
+
+.concept-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-accent);
+    box-shadow:
+        0 0 30px -10px var(--accent-glow),
+        0 20px 40px -10px rgba(0, 0, 0, 0.4);
+}
+
+/* ========================================
+   INTERACTIVE DIAGRAM
+   ======================================== */
+.interactive-diagram {
+    background: var(--gradient-card);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.4);
+    margin: 2rem 0;
+}
+
+/* ========================================
+   MEMORY BLOCKS
+   ======================================== */
+.memory-block {
+    padding: 1.5rem;
+    border-radius: 14px;
+    text-align: center;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.memory-block:hover {
+    transform: scale(1.05);
+}
+
+.stack-block {
+    background: linear-gradient(135deg, rgba(244, 114, 182, 0.2), rgba(236, 72, 153, 0.1));
+    color: #f472b6;
+    border-color: rgba(244, 114, 182, 0.3);
+    box-shadow: 0 8px 25px -8px rgba(236, 72, 153, 0.4);
+}
+
+.heap-block {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(124, 58, 237, 0.1));
+    color: #a78bfa;
+    border-color: rgba(139, 92, 246, 0.3);
+    box-shadow: 0 8px 25px -8px rgba(139, 92, 246, 0.4);
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes glow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+.animate-slide-in {
+    animation: slideInRight 0.5s ease-out;
+}
+
+.animate-fade-in {
+    animation: fadeInUp 0.5s ease-out;
+    animation-fill-mode: both;
+}
+
+.animate-pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+
+/* Shake animation for errors */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+    20%, 40%, 60%, 80% { transform: translateX(4px); }
+}
+
+.animate-shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+/* ========================================
+   TREE NODES
+   ======================================== */
+.operator-tree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.tree-node {
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(139, 92, 246, 0.1));
+    color: var(--accent-primary);
+    padding: 1rem 2rem;
+    border-radius: 14px;
+    font-weight: 700;
+    border: 1px solid var(--border-accent);
+    box-shadow: 0 0 20px -8px var(--accent-glow);
+}
+
+.tree-leaf {
+    background: var(--success-bg);
+    color: var(--success);
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    box-shadow: 0 0 15px -5px var(--success-glow);
+}
+
+/* ========================================
+   FLOW DIAGRAMS
+   ======================================== */
+.loop-flow-diagram {
+    background: var(--gradient-card);
+    padding: 2rem;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.4);
+}
+
+.flow-box {
+    padding: 1.5rem;
+    border-radius: 14px;
+    text-align: center;
+    font-weight: 600;
+    margin: 1rem auto;
+    max-width: 300px;
+    border: 1px solid transparent;
+}
+
+.flow-start {
+    background: var(--success-bg);
+    color: var(--success);
+    border-color: rgba(16, 185, 129, 0.3);
+    border-radius: 50px;
+}
+
+.flow-condition {
+    background: var(--warning-bg);
+    color: var(--warning);
+    border-color: rgba(245, 158, 11, 0.3);
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    padding: 2rem;
+}
+
+.flow-action {
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(139, 92, 246, 0.1));
+    color: var(--accent-primary);
+    border-color: var(--border-accent);
+}
+
+.flow-end {
+    background: var(--error-bg);
+    color: var(--error);
+    border-color: rgba(244, 63, 94, 0.3);
+    border-radius: 50px;
+}
+
+.arrow-down {
+    text-align: center;
+    font-size: 1.75rem;
+    color: var(--text-muted);
+    margin: 0.5rem 0;
+}
+
+/* ========================================
+   .NET FLOW DIAGRAM
+   ======================================== */
+.dotnet-node {
+    position: relative;
+    padding: 1.5rem 2rem;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 1.125rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    box-shadow: 0 8px 25px -8px rgba(0, 0, 0, 0.4);
+}
+
+.dotnet-node:hover {
+    transform: scale(1.08);
+    box-shadow: 0 12px 35px -8px rgba(0, 0, 0, 0.5);
+}
+
+.dotnet-node.clickable {
+    cursor: pointer;
+}
+
+.dotnet-node.active {
+    border-color: var(--warning);
+    box-shadow: 0 0 0 4px var(--warning-bg), 0 12px 35px -8px rgba(0, 0, 0, 0.5);
+}
+
+.node-detail {
+    background: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: 14px;
+    margin-top: 1rem;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-primary);
+    box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.3);
+}
+
+.connection-line {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--text-muted);
+    font-weight: bold;
+    line-height: 1;
+    margin: 0.5rem 0;
+}
+
+/* ========================================
+   COMPARISON CARDS
+   ======================================== */
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.comparison-card {
+    background: var(--gradient-card);
+    color: var(--text-primary);
+    padding: 2rem;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+}
+
+.comparison-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--border-accent);
+    box-shadow:
+        0 0 30px -10px var(--accent-glow),
+        0 25px 50px -15px rgba(0, 0, 0, 0.5);
+}
+
+/* ========================================
+   NUMERIC BARS
+   ======================================== */
+.numeric-bar {
+    background: rgba(255, 255, 255, 0.05);
+    height: 2.25rem;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 0.5rem 0;
+    position: relative;
+    border: 1px solid var(--border);
+}
+
+.numeric-bar-fill {
+    height: 100%;
+    background: var(--gradient-accent);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 0.75rem;
+    color: white;
+    font-weight: 600;
+    font-size: 0.875rem;
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 20px -5px var(--accent-glow);
+}
+
+/* ========================================
+   SCROLLBAR STYLING
+   ======================================== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--text-muted);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+/* ========================================
+   SELECTION STYLING
+   ======================================== */
+::selection {
+    background: var(--accent-primary);
+    color: white;
+}
+
+/* ========================================
+   MOBILE-FIRST RESPONSIVE DESIGN
+   ======================================== */
+
+/* Mobile hamburger menu button */
+.mobile-menu-btn {
+    display: none;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1000;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--gradient-card);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.mobile-menu-btn:hover {
+    border-color: var(--border-accent);
+    box-shadow: 0 0 20px -5px var(--accent-glow);
+}
+
+/* Sidebar overlay for mobile */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 40;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.sidebar-overlay.active {
+    opacity: 1;
+}
+
+/* Mobile responsive sidebar */
+@media (max-width: 768px) {
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .sidebar-overlay {
+        display: block;
+        pointer-events: none;
+    }
+
+    .sidebar-overlay.active {
+        pointer-events: auto;
+    }
+
+    .sidebar-mobile {
+        position: fixed !important;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        z-index: 50;
+        transform: translateX(-100%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        width: 85vw !important;
+        max-width: 320px !important;
+    }
+
+    .sidebar-mobile.open {
+        transform: translateX(0);
+    }
+
+    /* Main content adjustments */
+    .main-content-mobile {
+        padding-top: 4.5rem !important;
+    }
+
+    .main-content-mobile > div {
+        padding: 1rem !important;
+    }
+
+    /* Header card mobile */
+    .module-header-mobile {
+        padding: 1.25rem !important;
+        margin-bottom: 1.5rem !important;
+    }
+
+    .module-header-mobile .header-flex {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 1rem !important;
+    }
+
+    .module-header-mobile .module-icon {
+        font-size: 3rem !important;
+    }
+
+    .module-header-mobile h1 {
+        font-size: 1.5rem !important;
+    }
+
+    .module-header-mobile .overview-text {
+        font-size: 1rem !important;
+    }
+
+    /* Code blocks mobile */
+    .code-block {
+        padding: 1rem;
+        font-size: 0.75rem;
+        border-radius: 12px;
+    }
+
+    /* Flashcards mobile - single column */
+    .flashcards-grid-mobile {
+        grid-template-columns: 1fr !important;
+    }
+
+    .flashcard {
+        height: 180px;
+    }
+
+    .flashcard-front, .flashcard-back {
+        padding: 1.25rem;
+    }
+
+    .flashcard-front p, .flashcard-back p {
+        font-size: 1rem !important;
+    }
+
+    /* Quiz options mobile */
+    .quiz-option {
+        padding: 1rem;
+    }
+
+    .quiz-option .option-text {
+        font-size: 0.9375rem !important;
+    }
+
+    /* Action buttons mobile */
+    .action-buttons-mobile {
+        flex-direction: column !important;
+    }
+
+    .action-buttons-mobile button {
+        width: 100% !important;
+        padding: 1rem 1.5rem !important;
+        font-size: 1rem !important;
+    }
+
+    /* Concept cards mobile */
+    .concept-card {
+        padding: 1.25rem;
+    }
+
+    /* Exam tip mobile */
+    .exam-tip {
+        padding: 1.25rem;
+    }
+
+    /* Interactive diagrams mobile */
+    .interactive-diagram {
+        padding: 1rem;
+    }
+
+    /* Section headings mobile */
+    .section-heading-mobile {
+        font-size: 1.25rem !important;
+    }
+
+    /* Progress bar container mobile */
+    .progress-container-mobile {
+        padding: 0.75rem !important;
+    }
+
+    /* Quiz header mobile */
+    .quiz-header-mobile {
+        padding: 1.25rem !important;
+    }
+
+    .quiz-header-mobile h1 {
+        font-size: 1.75rem !important;
+    }
+
+    /* Quiz question cards mobile */
+    .quiz-question-mobile {
+        padding: 1.25rem !important;
+    }
+
+    .quiz-question-mobile h3 {
+        font-size: 1rem !important;
+    }
+
+    /* Results banner mobile */
+    .results-banner-mobile {
+        padding: 1.25rem !important;
+    }
+
+    .results-banner-mobile h3 {
+        font-size: 1.25rem !important;
+    }
+
+    .results-banner-mobile p {
+        font-size: 1rem !important;
+    }
+
+    /* Comparison grid mobile */
+    .comparison-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .comparison-card {
+        padding: 1.25rem;
+    }
+
+    /* Memory blocks mobile */
+    .memory-block {
+        padding: 1rem;
+    }
+
+    /* Flow diagram mobile */
+    .loop-flow-diagram {
+        padding: 1rem;
+    }
+
+    .flow-box {
+        padding: 1rem;
+        max-width: 100%;
+    }
+
+    /* Tree nodes mobile */
+    .tree-node {
+        padding: 0.75rem 1.25rem;
+        font-size: 1rem;
+    }
+
+    .tree-leaf {
+        padding: 0.5rem 1rem;
+    }
+
+    /* DotNet node mobile */
+    .dotnet-node {
+        padding: 1rem 1.25rem;
+        font-size: 1rem;
+    }
+
+    /* Numeric bars mobile */
+    .numeric-bar {
+        height: 2rem;
+    }
+
+    .numeric-bar-fill {
+        font-size: 0.75rem;
+    }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+    .mobile-menu-btn {
+        width: 44px;
+        height: 44px;
+        top: 0.75rem;
+        left: 0.75rem;
+    }
+
+    .main-content-mobile > div {
+        padding: 0.75rem !important;
+    }
+
+    .module-header-mobile {
+        padding: 1rem !important;
+    }
+
+    .module-header-mobile h1 {
+        font-size: 1.25rem !important;
+    }
+
+    .code-block {
+        padding: 0.75rem;
+        font-size: 0.6875rem;
+        line-height: 1.6;
+    }
+
+    .flashcard {
+        height: 160px;
+    }
+
+    .concept-card h3 {
+        font-size: 1rem !important;
+    }
+
+    .badge {
+        padding: 0.25rem 0.625rem;
+        font-size: 0.625rem;
+    }
+}
+
+/* Tablet styles */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .sidebar-tablet {
+        width: 280px !important;
+    }
+
+    .main-content-tablet > div {
+        padding: 1.5rem !important;
+    }
+
+    .flashcards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Large screens */
+@media (min-width: 1025px) {
+    .sidebar-desktop {
+        width: 320px;
+    }
+}
+
+/* Utility classes for responsive hiding/showing */
+.hide-mobile {
+    display: block;
+}
+
+.show-mobile {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .hide-mobile {
+        display: none !important;
+    }
+
+    .show-mobile {
+        display: block !important;
+    }
+
+    .show-mobile-flex {
+        display: flex !important;
+    }
+}
